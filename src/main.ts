@@ -23,9 +23,10 @@ async function bootstrap() {
 
   // CORS configuration
   app.enableCors({
-    origin: configService.get('NODE_ENV') === 'development' 
-      ? ['http://localhost:3000'] 
-      : [configService.get('SERVICE_URL')],
+    origin:
+      configService.get('NODE_ENV') === 'development'
+        ? ['http://localhost:3000']
+        : [configService.get('SERVICE_URL')],
     credentials: true,
   });
 
@@ -61,7 +62,9 @@ async function bootstrap() {
   await app.listen(port);
 
   logger.log(`🚀 Application is running on: http://localhost:${port}`);
-  logger.log(`📚 API Documentation available at: http://localhost:${port}/docs`);
+  logger.log(
+    `📚 API Documentation available at: http://localhost:${port}/docs`,
+  );
 }
 
 bootstrap();
